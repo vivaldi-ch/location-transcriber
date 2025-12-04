@@ -1,12 +1,16 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { TranscriptionModule } from './transcription/transcription.module';
-import { YoutubeModule } from './youtube/youtube.module';
-import { GeminiModule } from './gemini/gemini.module';
+import { LocationModule } from './location/location.module';
 
 @Module({
-  imports: [TranscriptionModule, YoutubeModule, GeminiModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    LocationModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
