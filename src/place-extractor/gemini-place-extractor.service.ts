@@ -10,11 +10,14 @@ export class GeminiPlaceExtractorService implements IPlaceExtractorService, OnMo
   constructor(private readonly configService: ConfigService) {}
 
   onModuleInit() {
-    const apiKey = this.configService.get<string>('GEMINI_API_KEY');
-    const modelName = this.configService.get<string>('GEMINI_MODEL', 'gemini-1.5-flash'); // Default model
+    const apiKey = this.configService.get<string>('gemini.apiKey');
+    // Provide a default fallback directly in the get call for type safety
+    const modelName = this.configService.get<string>('gemini.model', 'gemini-1.5-flash');
+    
     if (!apiKey) {
-      throw new InternalServerErrorException('GEMINI_API_KEY is not configured.');
+      throw new InternalServerErrorException('gemini.apiKey is not configured.');
     }
+
     const genAI = new GoogleGenerativeAI(apiKey);
     this.generativeModel = genAI.getGenerativeModel({ model: modelName });
   }
